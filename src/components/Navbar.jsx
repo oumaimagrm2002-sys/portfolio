@@ -1,7 +1,7 @@
 import LogoMark from "./LogoMark.jsx";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
+import { FiMenu, FiX, FiSun, FiMoon, FiBox } from "react-icons/fi";
 import { profile } from "../data/portfolio.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 
@@ -28,7 +28,7 @@ function LangToggle() {
   );
 }
 
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar({ theme, onToggleTheme, is3D, onToggleView }) {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -52,7 +52,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [is3D]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -95,6 +95,15 @@ export default function Navbar({ theme, onToggleTheme }) {
                 {theme === "dark" ? <FiSun /> : <FiMoon />}
               </motion.span>
             </AnimatePresence>
+          </button>
+          <button
+            className="btn btn-ghost btn-sm nav-view-toggle"
+            onClick={onToggleView}
+            aria-label={is3D ? t.simpleVersion : t.threeDVersion}
+            title={is3D ? t.simpleVersion : t.threeDVersion}
+          >
+            <FiBox aria-hidden="true" />
+            <span>{is3D ? t.simpleVersion : t.threeDVersion}</span>
           </button>
           <a href="#contact" className="btn btn-primary btn-sm nav-cta">{t.contactMe}</a>
           <button className="icon-btn burger" onClick={() => setOpen(o => !o)} aria-label={t.menu} aria-expanded={open}>

@@ -205,6 +205,7 @@ ul { list-style: none; }
   transition: border-color 0.25s, color 0.25s;
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.nav-view-toggle { gap: 0.4rem; }
 .burger { display: none; }
 
 /* EN / FR switch */
@@ -591,6 +592,8 @@ ul { list-style: none; }
   .container { width: calc(100% - 2rem); }
   .logo-text { font-size: 1.05rem; }
   .nav-actions { gap: 0.4rem; }
+  .nav-view-toggle { width: 42px; height: 42px; padding: 0; justify-content: center; }
+  .nav-view-toggle span { display: none; }
   .lang-toggle button { min-width: 34px; padding: 0 0.4rem; }
   .hero-ctas .btn { flex: 1 1 100%; }
   .hero-visual { padding: 1.5rem 0; }

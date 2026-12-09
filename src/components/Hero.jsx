@@ -38,7 +38,7 @@ export default function Hero() {
             <a href="#projects" className="btn btn-primary">
               {t.viewProjects} <FiArrowRight />
             </a>
-            <a href={profile.cv} className="btn btn-ghost" download>
+            <a href={tr(profile.cv)} className="btn btn-ghost" download>
               <FiDownload /> {t.downloadCv}
             </a>
           </motion.div>

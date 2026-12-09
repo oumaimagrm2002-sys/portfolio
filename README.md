@@ -10,13 +10,15 @@ npm run dev      # http://localhost:5173
 npm run build    # version de production dans dist/
 ```
 
+Le bouton **3D version / Version 3D** dans la barre de navigation permet de passer de la présentation classique à la présentation 3D, qui utilise les mêmes données du portfolio.
+
 ## Personnaliser (tout se fait dans le code)
 
 Tout le contenu est dans **`src/data/portfolio.js`**.
 
 | Quoi | Où |
 |------|----|
-| **Photo de profil** | Copiez votre photo dans `public/images/profile.jpg` (ou changez `profile.photo`). Sans photo, vos initiales s'affichent. |
+| **Photo de profil** | Copiez votre photo dans `public/images/profile.png` (ou changez `profile.photo`). Sans photo, vos initiales s'affichent. |
 | **CV téléchargeable** | Copiez votre CV dans `public/cv.pdf` |
 | **Projets personnels** | Tableau `projects` : copiez un bloc `{ ... }` et remplissez-le. Images dans `public/images/projects/`. |
 | **Expériences** | Tableau `experiences` (ajoutez les dates dans `period`) |
@@ -58,3 +60,7 @@ Les variables `VITE_*` sont intégrées au build du navigateur. Pour un déploie
 ## Déployer
 
 Poussez le projet sur GitHub puis importez-le sur [Vercel](https://vercel.com) ou Netlify (framework détecté automatiquement : Vite).
+
+## Credits
+
+Moon texture (`public/textures/moon.jpg`) by [Solar System Scope](https://www.solarsystemscope.com/textures/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -27,8 +27,8 @@ export const profile = {
   location: { en: "Tangier, Morocco", fr: "Tanger, Maroc" },
   email: "elghorrimoumaima109@gmail.com",
   phone: "+212701236660",
-  // Copy your CV to public/cv.pdf
-  cv: "/cv.pdf",
+  // CV shown by "View resume" / "Download CV": one file per language (in public/)
+  cv: { en: "/cv-en.pdf", fr: "/cv-fr.pdf" },
   // true = show the "Open to new opportunities" badge at the top of the page
   available: false,
   shortBio: {

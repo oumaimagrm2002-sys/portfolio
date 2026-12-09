@@ -28,7 +28,7 @@ function formatDuration(months, lang) {
 }
 
 // Builds the date line: "Mar 2026 – Present · 8 months", or just "3 months"
-function periodLabel(exp, lang, tr) {
+export function periodLabel(exp, lang, tr) {
   if (exp.start) {
     const start = new Date(exp.start);
     const end = exp.end ? new Date(exp.end) : new Date();
