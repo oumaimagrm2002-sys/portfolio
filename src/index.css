@@ -46,7 +46,7 @@
 *::before,
 *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
 
 body {
   font-family: var(--font);
@@ -54,6 +54,7 @@ body {
   color: var(--text);
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background 0.4s ease, color 0.4s ease;
 }
@@ -607,6 +608,25 @@ ul { list-style: none; }
   .edu-card { flex-direction: column; }
   .footer-inner { flex-direction: column; text-align: center; }
   .back-to-top { right: 1rem; bottom: 1rem; width: 44px; height: 44px; }
+
+  /* Compact navbar so logo + EN/FR + theme + 3D + menu fit on a phone */
+  .nav-inner { gap: 0.5rem; }
+  .logo { gap: 0.5rem; min-width: 0; }
+  .logo-mark { width: 36px; height: 36px; }
+  .nav-actions { gap: 0.35rem; flex-shrink: 0; }
+  .icon-btn, .nav-view-toggle { width: 38px; height: 38px; font-size: 1.05rem; border-radius: 11px; }
+  .lang-toggle { height: 38px; padding: 3px; border-radius: 11px; }
+  .lang-toggle button { min-width: 30px; padding: 0 0.3rem; font-size: 0.75rem; }
+
+  /* Keep the orbiting tech icons inside the screen */
+  .photo-wrap { width: min(330px, 44cqi); }
+  .hero-visual { padding: 4.5rem 0 3rem; margin-bottom: 0.5rem; }
+  .contact-tile { padding: 1rem; gap: 0.8rem; }
+  .contact-tile strong { font-size: 0.88rem; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 380px) {
+  .logo-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

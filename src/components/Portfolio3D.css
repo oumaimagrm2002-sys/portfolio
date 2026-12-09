@@ -555,3 +555,24 @@ a.s3d-contact-row:hover { border-color: var(--s3d-primary); }
 }
 .s3d-back-btn:hover { scale: 1.05; }
 .s3d-cv-msg { flex: 1; display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--s3d-muted); font-weight: 600; }
+
+/* ---------- Phones: compact header & bottom nav so everything fits ---------- */
+@media (max-width: 560px) {
+  .s3d-header { padding: 0.75rem; gap: 0.5rem; }
+  .s3d-brand { padding: 0.45rem 0.6rem; border-radius: 0.875rem; flex-shrink: 0; }
+  .s3d-brand-mark { font-size: 1rem; }
+  .s3d-toolbar { gap: 0.25rem; padding: 0.25rem; border-radius: 0.875rem; min-width: 0; }
+  .s3d-lang button { padding: 0.3rem 0.45rem; font-size: 0.7rem; }
+  .s3d-round, .s3d-toolbar .s3d-pill, .s3d-toolbar .s3d-btn-primary {
+    width: 2.25rem; height: 2.25rem; padding: 0; flex-shrink: 0; font-size: 1rem;
+  }
+  .s3d-help { top: 4.25rem; right: 0.75rem; width: calc(100vw - 1.5rem); }
+  .s3d-nav { bottom: 0.75rem; gap: 0.125rem; padding: 0.3rem; }
+  .s3d-nav-item { padding: 0.6rem 0.65rem; }
+  .s3d-nav-sep { margin: 0 0.125rem; }
+  .s3d-panel--bottom { bottom: 4.5rem; height: 60svh; }
+  .s3d-hint { bottom: 5rem; font-size: 0.8rem; }
+  .s3d-skip { bottom: 5rem; }
+  /* "3D version" button on the simple site: bottom-left corner, out of the content's way */
+  .s3d-back-btn { left: 1rem; bottom: 1rem; translate: none; padding: 0.7rem 1rem; font-size: 0.8rem; }
+}

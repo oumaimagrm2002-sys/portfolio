@@ -404,7 +404,7 @@ const SPOTS = {
   education: { pos: [-3.75, 0, -1.05], focus: [-3.75, 0.55, -1.05], offset: [0.9, 1.4, 2.9] },
   certifications: { pos: [3.75, 0, -1.1], focus: [3.3, 0.75, -1.1], offset: [-3.3, 1.7, 0.7] },
   skills: { pos: [3.55, 0, 1.4], focus: [3.55, 1.05, 1.4], offset: [-0.8, 0.9, 3] },
-  projects: { pos: [0, 0, -2.45], focus: [1.3, 2.0, -2.45], offset: [0, 2.4, 10.2] },
+  projects: { pos: [0, 0, -2.45], focus: [1.3, 2.0, -2.45], offset: [0, 2.4, 10.2], fit: 3.4 },
   contact: { pos: [2.05, 0, 2.25], focus: [2.05, 0.45, 2.25], offset: [0.2, 1, 2.4] },
 };
 
@@ -1323,7 +1323,32 @@ function Desk({ colors }) {
   );
 }
 
+/* ---------- Responsive framing ----------
+   On narrow / portrait screens, widen the field of view a little and move the
+   camera back just enough to fit the whole desk, while staying inside the room. */
+const BASE_FOV = 40;
+const DESK_HALF_WIDTH = 5.3;
+const OVERVIEW_DIST = OVERVIEW.pos.distanceTo(OVERVIEW.look);
+
+function overviewFov(aspect) {
+  return THREE.MathUtils.clamp(BASE_FOV + (1.25 - aspect) * 40, BASE_FOV, 66);
+}
+
+function overviewPosition(out, aspect) {
+  const fov = overviewFov(aspect);
+  const halfH = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+  const fit = DESK_HALF_WIDTH / (halfH * aspect);
+  const k = THREE.MathUtils.clamp(fit / OVERVIEW_DIST, 1, 2);
+  return out.copy(OVERVIEW.pos).sub(OVERVIEW.look).multiplyScalar(k).add(OVERVIEW.look);
+}
+
 /* ---------- Camera rig: intro fly-out, then follow the selected object ---------- */
+function setFov(camera, fov) {
+  if (Math.abs(camera.fov - fov) < 1e-3) return;
+  camera.fov = fov;
+  camera.updateProjectionMatrix();
+}
+
 function CameraRig({ active, layout, skipIntro }) {
   const { camera, pointer, size } = useThree();
   const look = useMemo(() => START.look.clone(), []);
@@ -1348,7 +1373,8 @@ function CameraRig({ active, layout, skipIntro }) {
 
     if (t < PULL_BACK[1] && !active) {
       const p = easeInOutCubic(progress(t, PULL_BACK));
-      overview.copy(OVERVIEW.pos).multiplyScalar(Math.max(1, 1.5 / aspect));
+      overviewPosition(overview, aspect);
+      setFov(camera, BASE_FOV + (overviewFov(aspect) - BASE_FOV) * p);
       const push = 1 - 0.06 * Math.sin(Math.min(1, t / PULL_BACK[0]) * Math.PI * 0.5);
       camera.position.copy(START.pos).multiplyScalar(push).lerp(overview, p);
       camera.position.x += 1.2 * Math.sin(p * Math.PI);
@@ -1360,22 +1386,33 @@ function CameraRig({ active, layout, skipIntro }) {
     if (active) {
       const spot = SPOTS[active];
       targetLook.set(...spot.focus);
+      let k = 1;
       if (layout === "side") targetLook.x += 1;
-      else targetLook.y -= 0.75;
-      const k = layout === "bottom" ? 1.35 : 1;
+      else {
+        // Panel covers the lower part of the screen: centre the object and
+        // frame it in the visible strip above the panel.
+        targetLook.x = spot.fit ? spot.pos[0] : targetLook.x;
+        const offLen = Math.hypot(...spot.offset);
+        const halfH = Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2));
+        const fitK = (spot.fit || 1.15) / (halfH * aspect) / offLen;
+        k = THREE.MathUtils.clamp(Math.max(1.35, fitK), 1.35, 2.4);
+        targetLook.y -= 0.47 * halfH * offLen * k;
+      }
       targetPos.set(
         targetLook.x + spot.offset[0] * k,
         targetLook.y + spot.offset[1] * k,
         targetLook.z + spot.offset[2] * k
       );
     } else {
-      targetPos.copy(OVERVIEW.pos).multiplyScalar(Math.max(1, 1.5 / aspect));
+      overviewPosition(targetPos, aspect);
       targetLook.copy(OVERVIEW.look);
       targetPos.x += 0.8 * pointer.x;
       targetPos.y += 0.4 * pointer.y;
     }
 
     const speed = active ? 2.6 : 1.8;
+    // close-ups use the normal lens; the wide lens is only for the overview
+    setFov(camera, THREE.MathUtils.damp(camera.fov, active ? BASE_FOV : overviewFov(aspect), speed, delta));
     camera.position.x = THREE.MathUtils.damp(camera.position.x, targetPos.x, speed, delta);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, targetPos.y, speed, delta);
     camera.position.z = THREE.MathUtils.damp(camera.position.z, targetPos.z, speed, delta);
